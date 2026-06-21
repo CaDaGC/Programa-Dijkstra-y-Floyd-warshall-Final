@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador de Caminos Mínimos: Dijkstra y Floyd-Warshall</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --panel: #ffffff;
+      --ink: #182033;
+      --muted: #627089;
+      --line: #d8e0ec;
+      --primary: #1f7aec;
+      --primary-dark: #145bc1;
+      --accent: #00a676;
+      --warn: #f59f00;
+      --danger: #df4759;
+      --violet: #714dd9;
+      --node: #ffffff;
+      --node-border: #1f7aec;
+      --shortest: #00a676;
+      --path: #f59f00;
+      --shadow: 0 16px 40px rgba(24, 32, 51, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(120deg, rgba(31, 122, 236, 0.08), rgba(0, 166, 118, 0.07)),
+        var(--bg);
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    aside {
+      background: var(--panel);
+      border-right: 1px solid var(--line);
+      padding: 22px;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+      z-index: 2;
+    }
+
+    main {
+      display: grid;
+      grid-template-rows: auto minmax(360px, 1fr) minmax(210px, auto);
+      min-width: 0;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 3vw, 2.15rem);
+      line-height: 1.1;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .section {
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section:first-of-type {
+      border-top: 0;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      border: 2px solid transparent;
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #fff;
+      background: var(--primary);
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      min-height: 42px;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(31, 122, 236, 0.2);
+      background: var(--primary-dark);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+      transform: none;
+      box-shadow: none;
+    }
+
+    button.secondary {
+      color: var(--primary);
+      background: #eaf2ff;
+      border-color: #bad4ff;
+    }
+
+    button.secondary:hover {
+      background: #dceaff;
+    }
+
+    button.success {
+      background: var(--accent);
+      border-color: #008d65;
+    }
+
+    button.success:hover {
+      background: #008d65;
+    }
+
+    button.warning {
+      background: var(--warn);
+      border-color: #d98900;
+    }
+
+    button.warning:hover {
+      background: #d98900;
+    }
+
+    button.danger {
+      background: var(--danger);
+      border-color: #bd2f40;
+    }
+
+    button.danger:hover {
+      background: #bd2f40;
+    }
+
+    button.active {
+      outline: 3px solid rgba(31, 122, 236, 0.22);
+      border-color: var(--primary-dark);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    input,
+    select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--ink);
+      background: #fff;
+      min-height: 42px;
+    }
+
+    input:focus,
+    select:focus {
+      outline: 3px solid rgba(31, 122, 236, 0.18);
+      border-color: var(--primary);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .hint {
+      margin-top: 10px;
+      padding: 10px;
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      color: var(--muted);
+      background: #eef5ff;
+      font-size: 0.92rem;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(10px);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      border-radius: 999px;
+      padding: 5px 10px;
+      color: var(--muted);
+      background: #fff;
+      border: 1px solid var(--line);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      margin: 18px;
+      min-height: 420px;
+      overflow: hidden;
+      border: 2px solid #c7d2e3;
+      border-radius: 8px;
+      background:
+        linear-gradient(#e8eef7 1px, transparent 1px),
+        linear-gradient(90deg, #e8eef7 1px, transparent 1px),
+        #fbfdff;
+      background-size: 28px 28px;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      touch-action: none;
+      user-select: none;
+    }
+
+    svg.placing-node {
+      cursor: copy;
+    }
+
+    .empty-state {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      color: var(--muted);
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .arc-line {
+      stroke: #4c5b73;
+      stroke-width: 3;
+      fill: none;
+      cursor: pointer;
+    }
+
+    .arc-line.path {
+      stroke: var(--path);
+      stroke-width: 5;
+    }
+
+    .arc-line.shortest {
+      stroke: var(--shortest);
+      stroke-width: 6;
+    }
+
+    .arc-line.selected {
+      stroke: var(--violet);
+      stroke-width: 6;
+    }
+
+    .arc-hit {
+      stroke: transparent;
+      stroke-width: 18;
+      fill: none;
+      cursor: pointer;
+    }
+
+    .weight-bg {
+      fill: #fff;
+      stroke: var(--line);
+      stroke-width: 1;
+    }
+
+    .weight-text {
+      fill: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .node circle {
+      fill: var(--node);
+      stroke: var(--node-border);
+      stroke-width: 3;
+      filter: drop-shadow(0 6px 10px rgba(24, 32, 51, 0.16));
+      cursor: grab;
+    }
+
+    .node.selected circle {
+      stroke: var(--violet);
+      stroke-width: 5;
+    }
+
+    .node.path circle {
+      stroke: var(--path);
+      stroke-width: 5;
+    }
+
+    .node.shortest circle {
+      fill: #ecfff8;
+      stroke: var(--shortest);
+      stroke-width: 5;
+    }
+
+    .node text {
+      fill: var(--ink);
+      font-size: 17px;
+      font-weight: 800;
+      text-anchor: middle;
+      dominant-baseline: middle;
+      pointer-events: none;
+    }
+
+    .results {
+      margin: 0 18px 18px;
+      padding: 16px;
+      max-height: 360px;
+      overflow: auto;
+      border: 2px solid #c7d2e3;
+      border-radius: 8px;
+      background: var(--panel);
+    }
+
+    .result-group {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .result-group:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .path-item {
+      display: grid;
+      gap: 5px;
+      margin: 8px 0;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfdff;
+      cursor: pointer;
+    }
+
+    .path-item:hover {
+      border-color: var(--primary);
+    }
+
+    .path-item.shortest {
+      border: 2px solid var(--shortest);
+      background: #edfff8;
+    }
+
+    .path-title {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 800;
+    }
+
+    .path-detail {
+      color: var(--muted);
+      font-size: 0.93rem;
+      line-height: 1.35;
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px;
+      font-size: 0.85rem;
+    }
+
+    .matrix-table th,
+    .matrix-table td {
+      border: 1px solid var(--line);
+      padding: 6px 8px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .matrix-table thead th {
+      background: #eef5ff;
+      color: var(--ink);
+    }
+
+    .matrix-table tbody th {
+      background: #eef5ff;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .matrix-table td.diag {
+      background: #f7faff;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .matrix-table td.inf {
+      color: #aab4c6;
+    }
+
+    .matrix-table th.row-origin,
+    .matrix-table th.col-dest {
+      background: #d7ecff;
+      color: var(--primary-dark);
+    }
+
+    .matrix-table td.row-highlight {
+      background: #eef7ff;
+    }
+
+    .matrix-table td.cell-highlight {
+      background: var(--shortest);
+      color: #fff;
+      font-weight: 800;
+      border: 2px solid #008d65;
+    }
+
+    .matrix-scroll {
+      overflow-x: auto;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(24, 32, 51, 0.45);
+      z-index: 10;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: min(430px, 100%);
+      padding: 20px;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 16px;
+    }
+
+    .two-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 980px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      main {
+        grid-template-rows: auto minmax(420px, 58vh) auto;
+      }
+
+      .toolbar {
+        grid-template-columns: repeat(4, minmax(120px, 1fr));
+        overflow-x: auto;
+      }
+    }
+
+    @media (max-width: 650px) {
+      aside,
+      .topbar {
+        padding: 16px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .badge-row {
+        justify-content: flex-start;
+      }
+
+      .toolbar,
+      .two-buttons {
+        grid-template-columns: 1fr;
+      }
+
+      .canvas-wrap,
+      .results {
+        margin: 12px;
+      }
+
+      .canvas-wrap,
+      svg {
+        min-height: 390px;
+      }
+
+      .modal-actions {
+        flex-direction: column-reverse;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <h1>Simulador de Caminos Mínimos</h1>
+      <p>Dibuja un dígrafo, asigna pesos a cada arco y calcula caminos mínimos desde un nodo inicial usando el algoritmo de Dijkstra o el algoritmo de Floyd-Warshall.</p>
+
+      <div class="section">
+        <h2>Construcción del dígrafo</h2>
+        <div class="toolbar">
+          <button id="addNodeBtn" type="button">Agregar nodo</button>
+          <button id="modeArc" class="warning" type="button">Agregar arco</button>
+          <button id="undoBtn" class="secondary" type="button">Deshacer</button>
+          <button id="clearGraph" class="danger" type="button">Limpiar</button>
+        </div>
+        <div class="form-grid" style="margin-top: 12px;">
+          <div>
+            <label for="newArcWeight">Peso para nuevos arcos</label>
+            <input id="newArcWeight" type="number" min="0" step="0.01" value="1">
+          </div>
+        </div>
+        <div id="modeHint" class="hint">Haz clic en un nodo o arco para seleccionarlo. Para crear un arco, pulsa “Agregar arco”, elige origen y destino, y se usará el peso del panel.</div>
+      </div>
+
+      <div class="section">
+        <h2>Elemento seleccionado</h2>
+        <div id="selectionPanel" class="form-grid">
+          <p class="small">No hay selección. Puedes arrastrar nodos directamente o hacer clic en cualquier nodo/arco para editarlo aquí.</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Calcular camino mínimo</h2>
+        <div class="form-grid">
+          <div>
+            <label>Método de cálculo</label>
+            <div class="two-buttons">
+              <button id="methodDijkstraBtn" class="active" type="button">Dijkstra</button>
+              <button id="methodFloydBtn" class="secondary" type="button">Floyd-Warshall</button>
+            </div>
+          </div>
+          <div>
+            <label for="startNode">Nodo inicial</label>
+            <select id="startNode"></select>
+          </div>
+          <div>
+            <label for="endNode">Nodo final opcional</label>
+            <select id="endNode"></select>
+          </div>
+          <button id="runDijkstra" class="success" type="button">Calcular camino mínimo</button>
+        </div>
+        <p class="hint" id="methodHint">Si no eliges nodo final, el simulador calculará el camino más corto desde el origen hacia todos los nodos alcanzables. Método actual: <strong>Dijkstra</strong> (expande siempre el nodo no visitado más cercano al origen).</p>
+      </div>
+
+      <div class="section">
+        <h2>Edición rápida</h2>
+        <p class="small">La edición no abre ventanas: selecciona el elemento y cambia sus datos desde este panel. Los pesos deben ser cero o positivos.</p>
+      </div>
+    </aside>
+
+    <main>
+      <div class="topbar">
+        <div>
+          <strong>Área de dibujo</strong>
+          <p class="small">Los arcos son dirigidos y muestran flecha hacia el destino.</p>
+        </div>
+        <div class="badge-row">
+          <span class="badge" id="nodeCount">0 nodos</span>
+          <span class="badge" id="arcCount">0 arcos</span>
+          <span class="badge" id="selectedInfo">Sin selección</span>
+        </div>
+      </div>
+
+      <div class="canvas-wrap" id="canvasWrap">
+        <svg id="graph" aria-label="Lienzo del dígrafo">
+          <defs>
+            <marker id="arrow" markerWidth="13" markerHeight="13" refX="10" refY="5" orient="auto" markerUnits="strokeWidth">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#4c5b73"></path>
+            </marker>
+            <marker id="arrowPath" markerWidth="13" markerHeight="13" refX="10" refY="5" orient="auto" markerUnits="strokeWidth">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#f59f00"></path>
+            </marker>
+            <marker id="arrowShortest" markerWidth="13" markerHeight="13" refX="10" refY="5" orient="auto" markerUnits="strokeWidth">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#00a676"></path>
+            </marker>
+          </defs>
+          <g id="arcsLayer"></g>
+          <g id="nodesLayer"></g>
+        </svg>
+        <div id="emptyState" class="empty-state">
+          <div>
+            <strong>Empieza agregando nodos</strong>
+            <p>Pulsa “Agregar nodo” para colocarlo en el lienzo.</p>
+          </div>
+        </div>
+      </div>
+
+      <section class="results">
+        <h2>Resultados</h2>
+        <div id="resultsBody">
+          <p>Elige un método (Dijkstra o Floyd-Warshall) y ejecuta el cálculo. Aquí aparecerán todos los caminos existentes y se resaltará el camino más corto con su peso total.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 id="modalTitle">Editar</h2>
+      <div id="modalBody"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <script>
+    const svg = document.getElementById("graph");
+    const canvasWrap = document.getElementById("canvasWrap");
+    const arcsLayer = document.getElementById("arcsLayer");
+    const nodesLayer = document.getElementById("nodesLayer");
+    const emptyState = document.getElementById("emptyState");
+    const nodeCount = document.getElementById("nodeCount");
+    const arcCount = document.getElementById("arcCount");
+    const selectedInfo = document.getElementById("selectedInfo");
+    const startNodeSelect = document.getElementById("startNode");
+    const endNodeSelect = document.getElementById("endNode");
+    const resultsBody = document.getElementById("resultsBody");
+    const modeHint = document.getElementById("modeHint");
+    const methodHint = document.getElementById("methodHint");
+    const selectionPanel = document.getElementById("selectionPanel");
+    const newArcWeight = document.getElementById("newArcWeight");
+    const addNodeBtn = document.getElementById("addNodeBtn");
+    const arcButton = document.getElementById("modeArc");
+    const undoBtn = document.getElementById("undoBtn");
+    const methodDijkstraBtn = document.getElementById("methodDijkstraBtn");
+    const methodFloydBtn = document.getElementById("methodFloydBtn");
+
+    let nodes = [];
+    let arcs = [];
+    let mode = "select";
+    let nextNodeNumber = 1;
+    let arcStartNodeId = null;
+    let selected = null;
+    let highlightedPath = null;
+    let dragging = null;
+    let history = [];
+    let selectedMethod = "dijkstra";
+
+    const radius = 26;
+
+    const DEFAULT_HINT = "Haz clic en un nodo o arco para seleccionarlo. Para crear un arco, pulsa “Agregar arco”, elige origen y destino, y se usará el peso del panel.";
+
+    const METHOD_HINTS = {
+      dijkstra: "Si no eliges nodo final, el simulador calculará el camino más corto desde el origen hacia todos los nodos alcanzables. Método actual: <strong>Dijkstra</strong> (expande siempre el nodo no visitado más cercano al origen).",
+      "floyd-warshall": "Si no eliges nodo final, el simulador calculará el camino más corto desde el origen hacia todos los nodos alcanzables. Método actual: <strong>Floyd-Warshall</strong> (calcula las distancias mínimas entre todos los pares de nodos probando cada nodo como posible intermediario)."
+    };
+
+    addNodeBtn.addEventListener("click", toggleNodePlacementMode);
+    arcButton.addEventListener("click", toggleArcMode);
+    undoBtn.addEventListener("click", undoLastChange);
+    document.getElementById("clearGraph").addEventListener("click", clearGraph);
+    document.getElementById("runDijkstra").addEventListener("click", runShortestPath);
+    methodDijkstraBtn.addEventListener("click", () => setMethod("dijkstra"));
+    methodFloydBtn.addEventListener("click", () => setMethod("floyd-warshall"));
+
+    svg.addEventListener("click", event => {
+      if (mode === "place-node") {
+        const point = getSvgPoint(event);
+        addNode(point.x, point.y, true);
+        return;
+      }
+      if (event.target.closest(".node") || event.target.closest(".arc-group")) return;
+      clearSelection();
+    });
+
+    svg.addEventListener("pointermove", moveDraggedNode);
+    svg.addEventListener("pointerup", finishDraggingNode);
+    svg.addEventListener("pointercancel", finishDraggingNode);
+    svg.addEventListener("pointerleave", finishDraggingNode);
+
+    window.addEventListener("resize", renderGraph);
+
+    function setMethod(method) {
+      selectedMethod = method;
+      methodDijkstraBtn.classList.toggle("active", method === "dijkstra");
+      methodDijkstraBtn.classList.toggle("secondary", method !== "dijkstra");
+      methodFloydBtn.classList.toggle("active", method === "floyd-warshall");
+      methodFloydBtn.classList.toggle("secondary", method !== "floyd-warshall");
+      methodHint.innerHTML = METHOD_HINTS[method];
+    }
+
+    function toggleNodePlacementMode() {
+      mode = mode === "place-node" ? "select" : "place-node";
+      arcStartNodeId = null;
+      addNodeBtn.classList.toggle("active", mode === "place-node");
+      arcButton.classList.remove("active");
+      svg.classList.toggle("placing-node", mode === "place-node");
+      modeHint.textContent = mode === "place-node"
+        ? "Modo agregar nodo activo: haz clic en el lienzo en el lugar donde quieres colocar el nuevo nodo."
+        : DEFAULT_HINT;
+      renderGraph();
+    }
+
+    function toggleArcMode() {
+      mode = mode === "arc" ? "select" : "arc";
+      arcStartNodeId = null;
+      addNodeBtn.classList.remove("active");
+      svg.classList.remove("placing-node");
+      arcButton.classList.toggle("active", mode === "arc");
+      modeHint.textContent = mode === "arc"
+        ? "Modo arco activo: haz clic en el nodo origen y luego en el nodo destino. Se usará el peso escrito en el panel."
+        : DEFAULT_HINT;
+      renderGraph();
+    }
+
+    function getSvgPoint(event) {
+      const point = svg.createSVGPoint();
+      point.x = event.clientX;
+      point.y = event.clientY;
+      return point.matrixTransform(svg.getScreenCTM().inverse());
+    }
+
+    function addNode(x, y, saveChange = true) {
+      if (saveChange) pushHistory();
+      const label = String(nextNodeNumber++);
+      nodes.push({
+        id: crypto.randomUUID(),
+        label,
+        x: clamp(x, radius + 8, svg.clientWidth - radius - 8),
+        y: clamp(y, radius + 8, svg.clientHeight - radius - 8)
+      });
+      highlightedPath = null;
+      renderAll();
+    }
+
+    function addArc(from, to, weight, saveChange = true) {
+      if (saveChange) pushHistory();
+      arcs.push({
+        id: crypto.randomUUID(),
+        from,
+        to,
+        weight: Number(weight)
+      });
+      highlightedPath = null;
+      renderAll();
+    }
+
+    function clearGraph() {
+      if (!nodes.length && !arcs.length) return;
+      if (!confirm("¿Deseas borrar todo el dígrafo?")) return;
+      pushHistory();
+      nodes = [];
+      arcs = [];
+      nextNodeNumber = 1;
+      selected = null;
+      highlightedPath = null;
+      arcStartNodeId = null;
+      resultsBody.innerHTML = "<p>El dígrafo fue limpiado. Agrega nodos y arcos para ejecutar el cálculo.</p>";
+      renderAll();
+    }
+
+    function pushHistory() {
+      history.push({
+        nodes: structuredClone(nodes),
+        arcs: structuredClone(arcs),
+        nextNodeNumber,
+        selected: selected ? { ...selected } : null,
+        highlightedPath: highlightedPath ? [...highlightedPath] : null
+      });
+      if (history.length > 80) history.shift();
+      updateUndoButton();
+    }
+
+    function undoLastChange() {
+      const previous = history.pop();
+      if (!previous) return;
+      nodes = previous.nodes;
+      arcs = previous.arcs;
+      nextNodeNumber = previous.nextNodeNumber;
+      selected = previous.selected;
+      highlightedPath = previous.highlightedPath;
+      arcStartNodeId = null;
+      mode = "select";
+      addNodeBtn.classList.remove("active");
+      svg.classList.remove("placing-node");
+      arcButton.classList.remove("active");
+      modeHint.textContent = "Cambio revertido. Puedes seleccionar, mover o seguir editando el dígrafo.";
+      renderAll();
+    }
+
+    function updateUndoButton() {
+      undoBtn.disabled = !history.length;
+      undoBtn.textContent = history.length ? `Deshacer (${history.length})` : "Deshacer";
+    }
+
+    function renderAll() {
+      renderGraph();
+      updateControls();
+      updateSelectionPanel();
+      updateUndoButton();
+    }
+
+    function renderGraph() {
+      arcsLayer.innerHTML = "";
+      nodesLayer.innerHTML = "";
+      emptyState.style.display = nodes.length ? "none" : "grid";
+      renderArcs();
+      renderNodes();
+      updateBadges();
+    }
+
+    function renderArcs() {
+      arcs.forEach(arc => {
+        const from = findNode(arc.from);
+        const to = findNode(arc.to);
+        if (!from || !to) return;
+        const geom = getArcGeometry(from, to);
+        const state = getArcState(arc);
+        const marker = state === "shortest" ? "url(#arrowShortest)" : state === "path" ? "url(#arrowPath)" : "url(#arrow)";
+
+        const group = makeSvg("g", { class: "arc-group", "data-id": arc.id });
+        const hit = makeSvg("line", {
+          class: "arc-hit",
+          x1: geom.x1,
+          y1: geom.y1,
+          x2: geom.x2,
+          y2: geom.y2
+        });
+        const line = makeSvg("line", {
+          class: `arc-line ${state}`,
+          x1: geom.x1,
+          y1: geom.y1,
+          x2: geom.x2,
+          y2: geom.y2,
+          "marker-end": marker
+        });
+        const weightGroup = makeSvg("g", { class: "weight-group" });
+        const label = `${arc.weight}`;
+        const width = Math.max(34, label.length * 9 + 18);
+        const bg = makeSvg("rect", {
+          class: "weight-bg",
+          x: geom.mx - width / 2,
+          y: geom.my - 14,
+          width,
+          height: 28,
+          rx: 8
+        });
+        const text = makeSvg("text", {
+          class: "weight-text",
+          x: geom.mx,
+          y: geom.my + 5,
+          "text-anchor": "middle"
+        });
+        text.textContent = label;
+        weightGroup.append(bg, text);
+        group.append(hit, line, weightGroup);
+        group.addEventListener("click", event => {
+          event.stopPropagation();
+          selected = { type: "arc", id: arc.id };
+          selectedInfo.textContent = `Arco ${from.label} -> ${to.label}`;
+          mode = "select";
+          arcStartNodeId = null;
+          addNodeBtn.classList.remove("active");
+          svg.classList.remove("placing-node");
+          arcButton.classList.remove("active");
+          updateSelectionPanel();
+          renderGraph();
+        });
+        arcsLayer.append(group);
+      });
+    }
+
+    function renderNodes() {
+      nodes.forEach(node => {
+        const group = makeSvg("g", {
+          class: `node ${getNodeState(node)} ${arcStartNodeId === node.id ? "selected" : ""}`,
+          transform: `translate(${node.x}, ${node.y})`,
+          "data-id": node.id
+        });
+        const circle = makeSvg("circle", { r: radius });
+        const text = makeSvg("text", { y: 1 });
+        text.textContent = node.label;
+        group.append(circle, text);
+
+        group.addEventListener("pointerdown", event => {
+          if (mode === "arc" || mode === "place-node") return;
+          event.preventDefault();
+          event.stopPropagation();
+          const point = getSvgPoint(event);
+          selected = { type: "node", id: node.id };
+          dragging = {
+            id: node.id,
+            startX: point.x,
+            startY: point.y,
+            nodeX: node.x,
+            nodeY: node.y,
+            before: {
+              nodes: structuredClone(nodes),
+              arcs: structuredClone(arcs),
+              nextNodeNumber,
+              selected: selected ? { ...selected } : null,
+              highlightedPath: highlightedPath ? [...highlightedPath] : null
+            },
+            moved: false
+          };
+          highlightedPath = null;
+          updateSelectionPanel();
+          renderGraph();
+        });
+
+        group.addEventListener("click", event => {
+          event.stopPropagation();
+          if (mode === "place-node") return;
+          if (!dragging) handleNodeClick(node.id);
+        });
+        nodesLayer.append(group);
+      });
+    }
+
+    function moveDraggedNode(event) {
+      if (!dragging) return;
+      event.preventDefault();
+      const node = findNode(dragging.id);
+      if (!node) return;
+      const point = getSvgPoint(event);
+      const dx = point.x - dragging.startX;
+      const dy = point.y - dragging.startY;
+      if (Math.abs(dx) + Math.abs(dy) > 3) dragging.moved = true;
+      node.x = clamp(dragging.nodeX + dx, radius + 8, svg.clientWidth - radius - 8);
+      node.y = clamp(dragging.nodeY + dy, radius + 8, svg.clientHeight - radius - 8);
+      highlightedPath = null;
+      renderGraph();
+    }
+
+    function finishDraggingNode() {
+      if (!dragging) return;
+      if (dragging.moved) {
+        history.push(dragging.before);
+        if (history.length > 80) history.shift();
+      }
+      dragging = null;
+      renderAll();
+    }
+
+    function handleNodeClick(nodeId) {
+      const node = findNode(nodeId);
+      if (!node) return;
+      if (mode === "arc") {
+        if (!arcStartNodeId) {
+          arcStartNodeId = nodeId;
+          selectedInfo.textContent = `Origen: ${node.label}`;
+          renderGraph();
+          return;
+        }
+        const from = findNode(arcStartNodeId);
+        const to = node;
+        const weight = readWeight("newArcWeight");
+        if (weight === null) return;
+        addArc(from.id, to.id, weight);
+        selected = { type: "arc", id: arcs[arcs.length - 1].id };
+        arcStartNodeId = null;
+        modeHint.textContent = `Arco ${from.label} -> ${to.label} creado con peso ${formatNumber(weight)}. Modo arco activo: elige otro origen y destino, o pulsa “Agregar arco” para desactivarlo.`;
+        renderGraph();
+        return;
+      }
+
+      selected = { type: "node", id: nodeId };
+      selectedInfo.textContent = `Nodo ${node.label}`;
+      updateSelectionPanel();
+      renderGraph();
+    }
+
+    function updateControls() {
+      const options = nodes.map(node => `<option value="${node.id}">${escapeHtml(node.label)}</option>`).join("");
+      startNodeSelect.innerHTML = nodes.length ? options : "<option value=''>Sin nodos</option>";
+      endNodeSelect.innerHTML = `<option value="">Todos los nodos</option>${options}`;
+      startNodeSelect.disabled = !nodes.length;
+      endNodeSelect.disabled = !nodes.length;
+    }
+
+    function updateBadges() {
+      nodeCount.textContent = `${nodes.length} ${nodes.length === 1 ? "nodo" : "nodos"}`;
+      arcCount.textContent = `${arcs.length} ${arcs.length === 1 ? "arco" : "arcos"}`;
+      if (!selected && !arcStartNodeId) selectedInfo.textContent = "Sin selección";
+    }
+
+    function updateSelectionPanel() {
+      if (!selected) {
+        selectionPanel.innerHTML = '<p class="small">No hay selección. Puedes arrastrar nodos directamente o hacer clic en cualquier nodo/arco para editarlo aquí.</p>';
+        return;
+      }
+
+      if (selected.type === "node") {
+        const node = findNode(selected.id);
+        if (!node) {
+          selected = null;
+          updateSelectionPanel();
+          return;
+        }
+        selectionPanel.innerHTML = `
+          <div>
+            <label for="selectedNodeName">Nombre del nodo</label>
+            <input id="selectedNodeName" value="${escapeAttribute(node.label)}" maxlength="18">
+          </div>
+          <div class="two-buttons">
+            <button id="saveSelection" class="success" type="button">Guardar</button>
+            <button id="deleteSelection" class="danger" type="button">Eliminar</button>
+          </div>
+        `;
+        document.getElementById("saveSelection").addEventListener("click", saveSelectedNode);
+        document.getElementById("deleteSelection").addEventListener("click", () => deleteNode(node.id));
+        selectedInfo.textContent = `Nodo ${node.label}`;
+        return;
+      }
+
+      const arc = arcs.find(item => item.id === selected.id);
+      if (!arc) {
+        selected = null;
+        updateSelectionPanel();
+        return;
+      }
+      const from = findNode(arc.from);
+      const to = findNode(arc.to);
+      const options = nodes.map(node => `<option value="${node.id}">${escapeHtml(node.label)}</option>`).join("");
+      selectionPanel.innerHTML = `
+        <div>
+          <label for="selectedArcFrom">Nodo origen</label>
+          <select id="selectedArcFrom">${options}</select>
+        </div>
+        <div>
+          <label for="selectedArcTo">Nodo destino</label>
+          <select id="selectedArcTo">${options}</select>
+        </div>
+        <div>
+          <label for="selectedArcWeight">Peso del arco</label>
+          <input id="selectedArcWeight" type="number" min="0" step="0.01" value="${arc.weight}">
+        </div>
+        <div class="two-buttons">
+          <button id="saveSelection" class="success" type="button">Guardar</button>
+          <button id="deleteSelection" class="danger" type="button">Eliminar</button>
+        </div>
+      `;
+      document.getElementById("selectedArcFrom").value = arc.from;
+      document.getElementById("selectedArcTo").value = arc.to;
+      document.getElementById("saveSelection").addEventListener("click", saveSelectedArc);
+      document.getElementById("deleteSelection").addEventListener("click", () => deleteArc(arc.id));
+      selectedInfo.textContent = `Arco ${from ? from.label : "?"} -> ${to ? to.label : "?"}`;
+    }
+
+    function saveSelectedNode() {
+      if (!selected || selected.type !== "node") return;
+      const node = findNode(selected.id);
+      if (!node) return;
+      const value = document.getElementById("selectedNodeName").value.trim();
+      if (!value) return alert("El nombre del nodo no puede estar vacío.");
+      if (value === node.label) return;
+      pushHistory();
+      node.label = value;
+      highlightedPath = null;
+      renderAll();
+    }
+
+    function saveSelectedArc() {
+      if (!selected || selected.type !== "arc") return;
+      const arc = arcs.find(item => item.id === selected.id);
+      if (!arc) return;
+      const weight = readWeight("selectedArcWeight");
+      if (weight === null) return;
+      const from = document.getElementById("selectedArcFrom").value;
+      const to = document.getElementById("selectedArcTo").value;
+      if (from === arc.from && to === arc.to && weight === arc.weight) return;
+      pushHistory();
+      arc.from = from;
+      arc.to = to;
+      arc.weight = weight;
+      highlightedPath = null;
+      renderAll();
+    }
+
+    function openNodeModal(nodeId) {
+      const node = findNode(nodeId);
+      if (!node) return;
+      openModal("Editar nodo", `
+        <div class="form-grid">
+          <div>
+            <label for="nodeName">Nombre del nodo</label>
+            <input id="nodeName" value="${escapeAttribute(node.label)}" maxlength="18">
+          </div>
+        </div>
+      `, [
+        { text: "Eliminar", className: "danger", action: () => deleteNode(nodeId) },
+        { text: "Cancelar", className: "secondary", action: closeModal },
+        { text: "Guardar", className: "success", action: () => {
+          const value = document.getElementById("nodeName").value.trim();
+          if (!value) return alert("El nombre del nodo no puede estar vacío.");
+          node.label = value;
+          highlightedPath = null;
+          closeModal();
+          renderAll();
+        }}
+      ]);
+      document.getElementById("nodeName").focus();
+    }
+
+    function openCreateArcModal(fromId, toId) {
+      const from = findNode(fromId);
+      const to = findNode(toId);
+      if (!from || !to) return;
+      openModal(`Nuevo arco ${from.label} -> ${to.label}`, `
+        <div class="form-grid">
+          <div>
+            <label for="arcWeight">Peso del arco</label>
+            <input id="arcWeight" type="number" min="0" step="0.01" value="1">
+          </div>
+        </div>
+      `, [
+        { text: "Cancelar", className: "secondary", action: closeModal },
+        { text: "Crear arco", className: "success", action: () => {
+          const weight = readWeight("arcWeight");
+          if (weight === null) return;
+          addArc(fromId, toId, weight);
+          closeModal();
+        }}
+      ]);
+      document.getElementById("arcWeight").focus();
+    }
+
+    function openArcModal(arcId) {
+      const arc = arcs.find(item => item.id === arcId);
+      if (!arc) return;
+      const nodeOptions = nodes.map(node => `<option value="${node.id}">${escapeHtml(node.label)}</option>`).join("");
+      openModal("Editar arco", `
+        <div class="form-grid">
+          <div>
+            <label for="arcFrom">Nodo origen</label>
+            <select id="arcFrom">${nodeOptions}</select>
+          </div>
+          <div>
+            <label for="arcTo">Nodo destino</label>
+            <select id="arcTo">${nodeOptions}</select>
+          </div>
+          <div>
+            <label for="arcWeight">Peso del arco</label>
+            <input id="arcWeight" type="number" min="0" step="0.01" value="${arc.weight}">
+          </div>
+        </div>
+      `, [
+        { text: "Eliminar", className: "danger", action: () => deleteArc(arcId) },
+        { text: "Cancelar", className: "secondary", action: closeModal },
+        { text: "Guardar", className: "success", action: () => {
+          const weight = readWeight("arcWeight");
+          if (weight === null) return;
+          arc.from = document.getElementById("arcFrom").value;
+          arc.to = document.getElementById("arcTo").value;
+          arc.weight = weight;
+          highlightedPath = null;
+          closeModal();
+          renderAll();
+        }}
+      ]);
+      document.getElementById("arcFrom").value = arc.from;
+      document.getElementById("arcTo").value = arc.to;
+      document.getElementById("arcWeight").focus();
+    }
+
+    function openModal(title, body, actions) {
+      modalTitle.textContent = title;
+      modalBody.innerHTML = body;
+      modalActions.innerHTML = "";
+      actions.forEach(action => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = action.text;
+        button.className = action.className || "";
+        button.addEventListener("click", action.action);
+        modalActions.append(button);
+      });
+      modalBackdrop.classList.add("open");
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+      modalBody.innerHTML = "";
+      modalActions.innerHTML = "";
+      selected = null;
+      updateBadges();
+      renderGraph();
+    }
+
+    function deleteNode(nodeId) {
+      const node = findNode(nodeId);
+      if (!node || !confirm(`¿Eliminar el nodo ${node.label} y sus arcos conectados?`)) return;
+      pushHistory();
+      nodes = nodes.filter(item => item.id !== nodeId);
+      arcs = arcs.filter(arc => arc.from !== nodeId && arc.to !== nodeId);
+      selected = null;
+      highlightedPath = null;
+      renderAll();
+    }
+
+    function deleteArc(arcId) {
+      const arc = arcs.find(item => item.id === arcId);
+      if (!arc || !confirm("¿Eliminar este arco?")) return;
+      pushHistory();
+      arcs = arcs.filter(item => item.id !== arcId);
+      selected = null;
+      highlightedPath = null;
+      renderAll();
+    }
+
+    function readWeight(inputId) {
+      const value = Number(document.getElementById(inputId).value);
+      if (!Number.isFinite(value) || value < 0) {
+        alert("El peso debe ser un número mayor o igual a cero.");
+        return null;
+      }
+      return value;
+    }
+
+    function runShortestPath() {
+      if (!nodes.length) return alert("Agrega al menos un nodo.");
+      if (!arcs.length) return alert("Agrega al menos un arco con peso.");
+      const startId = startNodeSelect.value;
+      const endId = endNodeSelect.value;
+      if (!startId) return alert("Selecciona un nodo inicial.");
+
+      let distances;
+      let getPathFn;
+      let matrixHtml = "";
+
+      if (selectedMethod === "floyd-warshall") {
+        const fw = calculateFloydWarshall();
+        distances = fw.dist.get(startId);
+        getPathFn = (s, t) => reconstructPathFloydWarshall(s, t, fw.next);
+        matrixHtml = buildFloydMatrixHtml(fw, startId, endId);
+      } else {
+        const dijkstra = calculateDijkstra(startId);
+        distances = dijkstra.distances;
+        getPathFn = (s, t) => reconstructPath(s, t, dijkstra.previous);
+      }
+
+      const targets = endId ? [endId] : nodes.filter(node => node.id !== startId).map(node => node.id);
+      const groups = targets.map(targetId => buildResultGroup(startId, targetId, distances, getPathFn));
+      const reachableGroups = groups.filter(Boolean);
+
+      if (!reachableGroups.length) {
+        highlightedPath = null;
+        renderGraph();
+        resultsBody.innerHTML = matrixHtml + "<p>No existen caminos dirigidos desde el nodo inicial hacia los destinos seleccionados.</p>";
+        return;
+      }
+
+      highlightedPath = reachableGroups[0].shortestPath;
+      renderGraph();
+      resultsBody.innerHTML = matrixHtml + reachableGroups.map(group => group.html).join("");
+      document.querySelectorAll(".path-item").forEach(item => {
+        item.addEventListener("click", () => {
+          const pathIds = item.dataset.path.split(",");
+          highlightedPath = pathIds;
+          renderGraph();
+        });
+      });
+    }
+
+    function calculateDijkstra(startId) {
+      const distances = new Map();
+      const previous = new Map();
+      const unvisited = new Set(nodes.map(node => node.id));
+
+      nodes.forEach(node => {
+        distances.set(node.id, Infinity);
+        previous.set(node.id, null);
+      });
+      distances.set(startId, 0);
+
+      while (unvisited.size) {
+        let current = null;
+        let bestDistance = Infinity;
+        unvisited.forEach(nodeId => {
+          const distance = distances.get(nodeId);
+          if (distance < bestDistance) {
+            bestDistance = distance;
+            current = nodeId;
+          }
+        });
+        if (current === null) break;
+        unvisited.delete(current);
+        arcs.filter(arc => arc.from === current).forEach(arc => {
+          if (!unvisited.has(arc.to)) return;
+          const candidate = distances.get(current) + arc.weight;
+          if (candidate < distances.get(arc.to)) {
+            distances.set(arc.to, candidate);
+            previous.set(arc.to, current);
+          }
+        });
+      }
+
+      return { distances, previous };
+    }
+
+    function calculateFloydWarshall() {
+      const ids = nodes.map(node => node.id);
+      const dist = new Map();
+      const next = new Map();
+
+      ids.forEach(i => {
+        dist.set(i, new Map());
+        next.set(i, new Map());
+        ids.forEach(j => {
+          dist.get(i).set(j, i === j ? 0 : Infinity);
+          next.get(i).set(j, null);
+        });
+      });
+
+      // Si hay arcos paralelos entre el mismo par de nodos, se usa el de menor peso.
+      arcs.forEach(arc => {
+        const current = dist.get(arc.from).get(arc.to);
+        if (arc.weight < current) {
+          dist.get(arc.from).set(arc.to, arc.weight);
+          next.get(arc.from).set(arc.to, arc.to);
+        }
+      });
+
+      ids.forEach(k => {
+        ids.forEach(i => {
+          const distIK = dist.get(i).get(k);
+          if (distIK === Infinity) return;
+          ids.forEach(j => {
+            const distKJ = dist.get(k).get(j);
+            if (distKJ === Infinity) return;
+            const throughK = distIK + distKJ;
+            if (throughK < dist.get(i).get(j)) {
+              dist.get(i).set(j, throughK);
+              next.get(i).set(j, next.get(i).get(k));
+            }
+          });
+        });
+      });
+
+      return { dist, next };
+    }
+
+    function reconstructPathFloydWarshall(startId, targetId, next) {
+      if (startId === targetId) return [startId];
+      if (next.get(startId).get(targetId) === null) return [];
+      const path = [startId];
+      let current = startId;
+      let guard = nodes.length + 1;
+      while (current !== targetId && guard-- > 0) {
+        current = next.get(current).get(targetId);
+        if (current === null) return [];
+        path.push(current);
+      }
+      return current === targetId ? path : [];
+    }
+
+    function buildFloydMatrixHtml(fw, startId, endId) {
+      const hasEnd = Boolean(endId);
+      const headerCells = nodes.map(node => {
+        const classes = [];
+        if (hasEnd && node.id === endId) classes.push("col-dest");
+        return `<th class="${classes.join(" ")}">${escapeHtml(node.label)}</th>`;
+      }).join("");
+
+      const rows = nodes.map(rowNode => {
+        const isOriginRow = rowNode.id === startId;
+        const rowHeaderClass = isOriginRow ? "row-origin" : "";
+        const cells = nodes.map(colNode => {
+          const value = fw.dist.get(rowNode.id).get(colNode.id);
+          const isDiag = rowNode.id === colNode.id;
+          const isInf = value === Infinity;
+          const display = isInf ? "&infin;" : formatNumber(value);
+          const classes = [];
+          if (isDiag) classes.push("diag");
+          if (isInf) classes.push("inf");
+          if (isOriginRow) classes.push("row-highlight");
+          if (isOriginRow && hasEnd && colNode.id === endId) classes.push("cell-highlight");
+          return `<td class="${classes.join(" ")}">${display}</td>`;
+        }).join("");
+        return `<tr><th class="${rowHeaderClass}">${escapeHtml(rowNode.label)}</th>${cells}</tr>`;
+      }).join("");
+
+      const legend = hasEnd
+        ? `<p class="small">El cuadro resaltado en verde es la distancia mínima (longitud) entre el nodo inicial seleccionado (fila resaltada) y el nodo final seleccionado (columna resaltada).</p>`
+        : `<p class="small">La fila resaltada corresponde al nodo inicial seleccionado: muestra la distancia mínima hacia cada uno de los demás nodos.</p>`;
+
+      return `
+        <div class="result-group">
+          <h2>Matriz de distancias mínimas (Floyd-Warshall)</h2>
+          <p>Distancia mínima entre cada par de nodos, calculada probando todos los nodos intermedios posibles. Las filas son el origen y las columnas el destino.</p>
+          <div class="matrix-scroll">
+            <table class="matrix-table">
+              <thead><tr><th></th>${headerCells}</tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+          ${legend}
+        </div>
+      `;
+    }
+
+    function buildResultGroup(startId, targetId, distances, getPathFn) {
+      const start = findNode(startId);
+      const target = findNode(targetId);
+      if (!start || !target) return null;
+      const allPaths = findAllPaths(startId, targetId);
+      if (!allPaths.length) return null;
+
+      const shortestPath = getPathFn(startId, targetId);
+      const shortestWeight = distances.get(targetId);
+      const methodLabel = selectedMethod === "floyd-warshall" ? "Floyd-Warshall" : "Dijkstra";
+      const sortedPaths = allPaths
+        .map(path => ({ path, weight: calculatePathWeight(path) }))
+        .sort((a, b) => a.weight - b.weight || a.path.length - b.path.length);
+
+      const list = sortedPaths.map((item, index) => {
+        const isShortest = samePath(item.path, shortestPath);
+        const label = item.path.map(id => findNode(id).label).join(" -> ");
+        const details = describePath(item.path);
+        const arcCountInPath = item.path.length - 1;
+        const lengthLabel = `${arcCountInPath} ${arcCountInPath === 1 ? "arco" : "arcos"}`;
+        return `
+          <div class="path-item ${isShortest ? "shortest" : ""}" data-path="${item.path.join(",")}">
+            <div class="path-title">
+              <span>${isShortest ? "Camino más corto" : `Camino ${index + 1}`}: ${escapeHtml(label)}</span>
+              <span>Peso total: ${formatNumber(item.weight)}</span>
+            </div>
+            <div class="path-detail">Longitud: ${lengthLabel}</div>
+            <div class="path-detail">${details}</div>
+          </div>
+        `;
+      }).join("");
+
+      return {
+        shortestPath,
+        html: `
+          <div class="result-group">
+            <h2>${escapeHtml(start.label)} hacia ${escapeHtml(target.label)}</h2>
+            <p>Se encontraron ${allPaths.length} camino(s) dirigido(s). Distancia mínima (${methodLabel}): <strong>${formatNumber(shortestWeight)}</strong>.</p>
+            ${list}
+          </div>
+        `
+      };
+    }
+
+    function findAllPaths(startId, targetId) {
+      const paths = [];
+      const visited = new Set();
+      const currentPath = [];
+
+      function dfs(nodeId) {
+        visited.add(nodeId);
+        currentPath.push(nodeId);
+        if (nodeId === targetId) {
+          paths.push([...currentPath]);
+        } else {
+          arcs.filter(arc => arc.from === nodeId).forEach(arc => {
+            if (!visited.has(arc.to)) dfs(arc.to);
+          });
+        }
+        currentPath.pop();
+        visited.delete(nodeId);
+      }
+
+      dfs(startId);
+      return paths;
+    }
+
+    function reconstructPath(startId, targetId, previous) {
+      const path = [];
+      let current = targetId;
+      while (current) {
+        path.unshift(current);
+        if (current === startId) break;
+        current = previous.get(current);
+      }
+      return path[0] === startId ? path : [];
+    }
+
+    function calculatePathWeight(path) {
+      let total = 0;
+      for (let index = 0; index < path.length - 1; index++) {
+        const arc = arcs.find(item => item.from === path[index] && item.to === path[index + 1]);
+        total += arc ? arc.weight : 0;
+      }
+      return total;
+    }
+
+    function describePath(path) {
+      const pieces = [];
+      let accumulated = 0;
+      for (let index = 0; index < path.length - 1; index++) {
+        const from = findNode(path[index]);
+        const to = findNode(path[index + 1]);
+        const arc = arcs.find(item => item.from === from.id && item.to === to.id);
+        const previous = accumulated;
+        accumulated += arc.weight;
+        pieces.push(
+          `${escapeHtml(from.label)} -> ${escapeHtml(to.label)} pesa ${formatNumber(arc.weight)} ` +
+          `(<strong>${formatNumber(previous)} + ${formatNumber(arc.weight)} = ${formatNumber(accumulated)}</strong>)`
+        );
+      }
+      return pieces.join(" | ");
+    }
+
+    function getArcGeometry(from, to) {
+      const dx = to.x - from.x;
+      const dy = to.y - from.y;
+      const length = Math.hypot(dx, dy) || 1;
+      const ux = dx / length;
+      const uy = dy / length;
+      const normalX = -uy;
+      const normalY = ux;
+      const sameDirectionCount = arcs.filter(arc => arc.from === from.id && arc.to === to.id).length;
+      const oppositeCount = arcs.filter(arc => arc.from === to.id && arc.to === from.id).length;
+      const offset = sameDirectionCount > 1 || oppositeCount ? 14 : 0;
+      const x1 = from.x + ux * radius + normalX * offset;
+      const y1 = from.y + uy * radius + normalY * offset;
+      const x2 = to.x - ux * (radius + 7) + normalX * offset;
+      const y2 = to.y - uy * (radius + 7) + normalY * offset;
+      return {
+        x1,
+        y1,
+        x2,
+        y2,
+        mx: (x1 + x2) / 2 + normalX * 12,
+        my: (y1 + y2) / 2 + normalY * 12
+      };
+    }
+
+    function getArcState(arc) {
+      if (selected && selected.type === "arc" && selected.id === arc.id) return "selected";
+      if (!highlightedPath) return "";
+      for (let index = 0; index < highlightedPath.length - 1; index++) {
+        if (arc.from === highlightedPath[index] && arc.to === highlightedPath[index + 1]) {
+          return "shortest";
+        }
+      }
+      return "";
+    }
+
+    function getNodeState(node) {
+      if (selected && selected.type === "node" && selected.id === node.id) return "selected";
+      if (highlightedPath && highlightedPath.includes(node.id)) return "shortest";
+      return "";
+    }
+
+    function clearSelection() {
+      selected = null;
+      arcStartNodeId = null;
+      mode = "select";
+      addNodeBtn.classList.remove("active");
+      svg.classList.remove("placing-node");
+      arcButton.classList.remove("active");
+      selectedInfo.textContent = "Sin selección";
+      modeHint.textContent = DEFAULT_HINT;
+      renderAll();
+    }
+
+    function findNode(id) {
+      return nodes.find(node => node.id === id);
+    }
+
+    function makeSvg(tag, attrs = {}) {
+      const element = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      Object.entries(attrs).forEach(([key, value]) => element.setAttribute(key, value));
+      return element;
+    }
+
+    function clamp(value, min, max) {
+      return Math.min(Math.max(value, min), max);
+    }
+
+    function samePath(first, second) {
+      return first.length === second.length && first.every((item, index) => item === second[index]);
+    }
+
+    function formatNumber(value) {
+      return Number.isInteger(value) ? String(value) : value.toFixed(2).replace(/\.?0+$/, "");
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function escapeAttribute(value) {
+      return escapeHtml(value).replaceAll("`", "&#096;");
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
