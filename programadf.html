@@ -23,11 +23,9 @@
       --path: #f59f00;
       --shadow: 0 16px 40px rgba(24, 32, 51, 0.12);
     }
-
     * {
       box-sizing: border-box;
     }
-
     body {
       margin: 0;
       min-height: 100vh;
@@ -37,13 +35,11 @@
         linear-gradient(120deg, rgba(31, 122, 236, 0.08), rgba(0, 166, 118, 0.07)),
         var(--bg);
     }
-
     .app {
       display: grid;
       grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
       min-height: 100vh;
     }
-
     aside {
       background: var(--panel);
       border-right: 1px solid var(--line);
@@ -52,52 +48,43 @@
       box-shadow: var(--shadow);
       z-index: 2;
     }
-
     main {
       display: grid;
       grid-template-rows: auto minmax(360px, 1fr) minmax(210px, auto);
       min-width: 0;
     }
-
     h1 {
       margin: 0 0 8px;
       font-size: clamp(1.45rem, 3vw, 2.15rem);
       line-height: 1.1;
     }
-
     h2 {
       margin: 0 0 12px;
       font-size: 1rem;
     }
-
     p {
       margin: 0;
       color: var(--muted);
       line-height: 1.45;
     }
-
     .section {
       padding: 18px 0;
       border-top: 1px solid var(--line);
     }
-
     .section:first-of-type {
       border-top: 0;
     }
-
     .toolbar {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
       margin-top: 14px;
     }
-
     button,
     input,
     select {
       font: inherit;
     }
-
     button {
       border: 2px solid transparent;
       border-radius: 8px;
@@ -109,67 +96,54 @@
       transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
       min-height: 42px;
     }
-
     button:hover {
       transform: translateY(-1px);
       box-shadow: 0 8px 18px rgba(31, 122, 236, 0.2);
       background: var(--primary-dark);
     }
-
     button:active {
       transform: translateY(0);
       box-shadow: none;
     }
-
     button:disabled {
       cursor: not-allowed;
       opacity: 0.55;
       transform: none;
       box-shadow: none;
     }
-
     button.secondary {
       color: var(--primary);
       background: #eaf2ff;
       border-color: #bad4ff;
     }
-
     button.secondary:hover {
       background: #dceaff;
     }
-
     button.success {
       background: var(--accent);
       border-color: #008d65;
     }
-
     button.success:hover {
       background: #008d65;
     }
-
     button.warning {
       background: var(--warn);
       border-color: #d98900;
     }
-
     button.warning:hover {
       background: #d98900;
     }
-
     button.danger {
       background: var(--danger);
       border-color: #bd2f40;
     }
-
     button.danger:hover {
       background: #bd2f40;
     }
-
     button.active {
       outline: 3px solid rgba(31, 122, 236, 0.22);
       border-color: var(--primary-dark);
     }
-
     label {
       display: block;
       margin-bottom: 6px;
@@ -177,7 +151,6 @@
       font-size: 0.9rem;
       font-weight: 700;
     }
-
     input,
     select {
       width: 100%;
@@ -188,18 +161,15 @@
       background: #fff;
       min-height: 42px;
     }
-
     input:focus,
     select:focus {
       outline: 3px solid rgba(31, 122, 236, 0.18);
       border-color: var(--primary);
     }
-
     .form-grid {
       display: grid;
       gap: 12px;
     }
-
     .hint {
       margin-top: 10px;
       padding: 10px;
@@ -209,7 +179,6 @@
       background: #eef5ff;
       font-size: 0.92rem;
     }
-
     .topbar {
       display: flex;
       align-items: center;
@@ -220,14 +189,12 @@
       background: rgba(255, 255, 255, 0.84);
       backdrop-filter: blur(10px);
     }
-
     .badge-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       justify-content: flex-end;
     }
-
     .badge {
       display: inline-flex;
       align-items: center;
@@ -240,7 +207,12 @@
       font-size: 0.84rem;
       font-weight: 700;
     }
-
+    /* Estilo para el nuevo badge del temporizador */
+    .badge.timer-badge {
+      background: #fff4e5;
+      color: #b76e00;
+      border-color: #ffd8a8;
+    }
     .canvas-wrap {
       position: relative;
       margin: 18px;
@@ -254,7 +226,6 @@
         #fbfdff;
       background-size: 28px 28px;
     }
-
     svg {
       display: block;
       width: 100%;
@@ -263,11 +234,9 @@
       touch-action: none;
       user-select: none;
     }
-
     svg.placing-node {
       cursor: copy;
     }
-
     .empty-state {
       position: absolute;
       inset: 0;
@@ -278,49 +247,41 @@
       text-align: center;
       pointer-events: none;
     }
-
     .arc-line {
       stroke: #4c5b73;
       stroke-width: 3;
       fill: none;
       cursor: pointer;
     }
-
     .arc-line.path {
       stroke: var(--path);
       stroke-width: 5;
     }
-
     .arc-line.shortest {
       stroke: var(--shortest);
       stroke-width: 6;
     }
-
     .arc-line.selected {
       stroke: var(--violet);
       stroke-width: 6;
     }
-
     .arc-hit {
       stroke: transparent;
       stroke-width: 18;
       fill: none;
       cursor: pointer;
     }
-
     .weight-bg {
       fill: #fff;
       stroke: var(--line);
       stroke-width: 1;
     }
-
     .weight-text {
       fill: var(--ink);
       font-size: 14px;
       font-weight: 700;
       pointer-events: none;
     }
-
     .node circle {
       fill: var(--node);
       stroke: var(--node-border);
@@ -328,23 +289,19 @@
       filter: drop-shadow(0 6px 10px rgba(24, 32, 51, 0.16));
       cursor: grab;
     }
-
     .node.selected circle {
       stroke: var(--violet);
       stroke-width: 5;
     }
-
     .node.path circle {
       stroke: var(--path);
       stroke-width: 5;
     }
-
     .node.shortest circle {
       fill: #ecfff8;
       stroke: var(--shortest);
       stroke-width: 5;
     }
-
     .node text {
       fill: var(--ink);
       font-size: 17px;
@@ -353,7 +310,6 @@
       dominant-baseline: middle;
       pointer-events: none;
     }
-
     .results {
       margin: 0 18px 18px;
       padding: 16px;
@@ -363,19 +319,16 @@
       border-radius: 8px;
       background: var(--panel);
     }
-
     .result-group {
       margin-top: 14px;
       padding-top: 14px;
       border-top: 1px solid var(--line);
     }
-
     .result-group:first-child {
       margin-top: 0;
       padding-top: 0;
       border-top: 0;
     }
-
     .path-item {
       display: grid;
       gap: 5px;
@@ -386,16 +339,13 @@
       background: #fbfdff;
       cursor: pointer;
     }
-
     .path-item:hover {
       border-color: var(--primary);
     }
-
     .path-item.shortest {
       border: 2px solid var(--shortest);
       background: #edfff8;
     }
-
     .path-title {
       display: flex;
       flex-wrap: wrap;
@@ -403,20 +353,17 @@
       gap: 8px;
       font-weight: 800;
     }
-
     .path-detail {
       color: var(--muted);
       font-size: 0.93rem;
       line-height: 1.35;
     }
-
     .matrix-table {
       width: 100%;
       border-collapse: collapse;
       margin: 10px 0 16px;
       font-size: 0.85rem;
     }
-
     .matrix-table th,
     .matrix-table td {
       border: 1px solid var(--line);
@@ -424,49 +371,40 @@
       text-align: center;
       white-space: nowrap;
     }
-
     .matrix-table thead th {
       background: #eef5ff;
       color: var(--ink);
     }
-
     .matrix-table tbody th {
       background: #eef5ff;
       color: var(--ink);
       text-align: center;
     }
-
     .matrix-table td.diag {
       background: #f7faff;
       font-weight: 700;
       color: var(--muted);
     }
-
     .matrix-table td.inf {
       color: #aab4c6;
     }
-
     .matrix-table th.row-origin,
     .matrix-table th.col-dest {
       background: #d7ecff;
       color: var(--primary-dark);
     }
-
     .matrix-table td.row-highlight {
       background: #eef7ff;
     }
-
     .matrix-table td.cell-highlight {
       background: var(--shortest);
       color: #fff;
       font-weight: 800;
       border: 2px solid #008d65;
     }
-
     .matrix-scroll {
       overflow-x: auto;
     }
-
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -477,11 +415,9 @@
       background: rgba(24, 32, 51, 0.45);
       z-index: 10;
     }
-
     .modal-backdrop.open {
       display: flex;
     }
-
     .modal {
       width: min(430px, 100%);
       padding: 20px;
@@ -489,75 +425,61 @@
       background: #fff;
       box-shadow: var(--shadow);
     }
-
     .modal-actions {
       display: flex;
       gap: 10px;
       justify-content: flex-end;
       margin-top: 16px;
     }
-
     .two-buttons {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
-
     .small {
       color: var(--muted);
       font-size: 0.86rem;
     }
-
     @media (max-width: 980px) {
       .app {
         grid-template-columns: 1fr;
       }
-
       aside {
         border-right: 0;
         border-bottom: 1px solid var(--line);
       }
-
       main {
         grid-template-rows: auto minmax(420px, 58vh) auto;
       }
-
       .toolbar {
         grid-template-columns: repeat(4, minmax(120px, 1fr));
         overflow-x: auto;
       }
     }
-
     @media (max-width: 650px) {
       aside,
       .topbar {
         padding: 16px;
       }
-
       .topbar {
         align-items: flex-start;
         flex-direction: column;
       }
-
       .badge-row {
         justify-content: flex-start;
       }
-
       .toolbar,
       .two-buttons {
         grid-template-columns: 1fr;
       }
-
       .canvas-wrap,
       .results {
         margin: 12px;
       }
-
       .canvas-wrap,
       svg {
         min-height: 390px;
       }
-
       .modal-actions {
         flex-direction: column-reverse;
       }
@@ -569,7 +491,6 @@
     <aside>
       <h1>Simulador de Caminos Mínimos</h1>
       <p>Dibuja un dígrafo, asigna pesos a cada arco y calcula caminos mínimos desde un nodo inicial usando el algoritmo de Dijkstra o el algoritmo de Floyd-Warshall.</p>
-
       <div class="section">
         <h2>Construcción del dígrafo</h2>
         <div class="toolbar">
@@ -586,14 +507,12 @@
         </div>
         <div id="modeHint" class="hint">Haz clic en un nodo o arco para seleccionarlo. Para crear un arco, pulsa “Agregar arco”, elige origen y destino, y se usará el peso del panel.</div>
       </div>
-
       <div class="section">
         <h2>Elemento seleccionado</h2>
         <div id="selectionPanel" class="form-grid">
           <p class="small">No hay selección. Puedes arrastrar nodos directamente o hacer clic en cualquier nodo/arco para editarlo aquí.</p>
         </div>
       </div>
-
       <div class="section">
         <h2>Calcular camino mínimo</h2>
         <div class="form-grid">
@@ -616,13 +535,11 @@
         </div>
         <p class="hint" id="methodHint">Si no eliges nodo final, el simulador calculará el camino más corto desde el origen hacia todos los nodos alcanzables. Método actual: <strong>Dijkstra</strong> (expande siempre el nodo no visitado más cercano al origen).</p>
       </div>
-
       <div class="section">
         <h2>Edición rápida</h2>
         <p class="small">La edición no abre ventanas: selecciona el elemento y cambia sus datos desde este panel. Los pesos deben ser cero o positivos.</p>
       </div>
     </aside>
-
     <main>
       <div class="topbar">
         <div>
@@ -630,12 +547,12 @@
           <p class="small">Los arcos son dirigidos y muestran flecha hacia el destino.</p>
         </div>
         <div class="badge-row">
+          <span class="badge timer-badge" id="executionTimer">Tiempo: 0.00 ms</span>
           <span class="badge" id="nodeCount">0 nodos</span>
           <span class="badge" id="arcCount">0 arcos</span>
           <span class="badge" id="selectedInfo">Sin selección</span>
         </div>
       </div>
-
       <div class="canvas-wrap" id="canvasWrap">
         <svg id="graph" aria-label="Lienzo del dígrafo">
           <defs>
@@ -659,7 +576,6 @@
           </div>
         </div>
       </div>
-
       <section class="results">
         <h2>Resultados</h2>
         <div id="resultsBody">
@@ -668,7 +584,6 @@
       </section>
     </main>
   </div>
-
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <h2 id="modalTitle">Editar</h2>
@@ -676,7 +591,6 @@
       <div class="modal-actions" id="modalActions"></div>
     </div>
   </div>
-
   <script>
     const svg = document.getElementById("graph");
     const canvasWrap = document.getElementById("canvasWrap");
@@ -698,6 +612,8 @@
     const undoBtn = document.getElementById("undoBtn");
     const methodDijkstraBtn = document.getElementById("methodDijkstraBtn");
     const methodFloydBtn = document.getElementById("methodFloydBtn");
+    // AÑADIDO: Referencia al temporizador
+    const executionTimer = document.getElementById("executionTimer");
 
     let nodes = [];
     let arcs = [];
@@ -709,11 +625,8 @@
     let dragging = null;
     let history = [];
     let selectedMethod = "dijkstra";
-
     const radius = 26;
-
     const DEFAULT_HINT = "Haz clic en un nodo o arco para seleccionarlo. Para crear un arco, pulsa “Agregar arco”, elige origen y destino, y se usará el peso del panel.";
-
     const METHOD_HINTS = {
       dijkstra: "Si no eliges nodo final, el simulador calculará el camino más corto desde el origen hacia todos los nodos alcanzables. Método actual: <strong>Dijkstra</strong> (expande siempre el nodo no visitado más cercano al origen).",
       "floyd-warshall": "Si no eliges nodo final, el simulador calculará el camino más corto desde el origen hacia todos los nodos alcanzables. Método actual: <strong>Floyd-Warshall</strong> (calcula las distancias mínimas entre todos los pares de nodos probando cada nodo como posible intermediario)."
@@ -736,12 +649,9 @@
       if (event.target.closest(".node") || event.target.closest(".arc-group")) return;
       clearSelection();
     });
-
     svg.addEventListener("pointermove", moveDraggedNode);
     svg.addEventListener("pointerup", finishDraggingNode);
     svg.addEventListener("pointercancel", finishDraggingNode);
-    svg.addEventListener("pointerleave", finishDraggingNode);
-
     window.addEventListener("resize", renderGraph);
 
     function setMethod(method) {
@@ -772,33 +682,25 @@
       svg.classList.remove("placing-node");
       arcButton.classList.toggle("active", mode === "arc");
       modeHint.textContent = mode === "arc"
-        ? "Modo arco activo: haz clic en el nodo origen y luego en el nodo destino. Se usará el peso escrito en el panel."
+        ? "Modo arco activo: haz clic en el nodo origen."
         : DEFAULT_HINT;
       renderGraph();
     }
 
-    function getSvgPoint(event) {
-      const point = svg.createSVGPoint();
-      point.x = event.clientX;
-      point.y = event.clientY;
-      return point.matrixTransform(svg.getScreenCTM().inverse());
-    }
-
-    function addNode(x, y, saveChange = true) {
-      if (saveChange) pushHistory();
-      const label = String(nextNodeNumber++);
-      nodes.push({
-        id: crypto.randomUUID(),
-        label,
-        x: clamp(x, radius + 8, svg.clientWidth - radius - 8),
-        y: clamp(y, radius + 8, svg.clientHeight - radius - 8)
-      });
+    function addNode(x, y, trackHistory = false) {
+      if (trackHistory) pushHistory();
+      const id = crypto.randomUUID();
+      nodes.push({ id, label: `N${nextNodeNumber++}`, x, y });
       highlightedPath = null;
       renderAll();
     }
 
-    function addArc(from, to, weight, saveChange = true) {
-      if (saveChange) pushHistory();
+    function addArc(from, to, weight) {
+      if (arcs.some(arc => arc.from === from && arc.to === to)) {
+        alert("Ya existe un arco dirigido entre estos dos nodos.");
+        return;
+      }
+      pushHistory();
       arcs.push({
         id: crypto.randomUUID(),
         from,
@@ -820,6 +722,8 @@
       highlightedPath = null;
       arcStartNodeId = null;
       resultsBody.innerHTML = "<p>El dígrafo fue limpiado. Agrega nodos y arcos para ejecutar el cálculo.</p>";
+      // Resetear temporizador
+      executionTimer.textContent = "Tiempo: 0.00 ms";
       renderAll();
     }
 
@@ -836,37 +740,30 @@
     }
 
     function undoLastChange() {
-      const previous = history.pop();
-      if (!previous) return;
-      nodes = previous.nodes;
-      arcs = previous.arcs;
-      nextNodeNumber = previous.nextNodeNumber;
-      selected = previous.selected;
-      highlightedPath = previous.highlightedPath;
+      if (!history.length) return;
+      const snapshot = history.pop();
+      nodes = snapshot.nodes;
+      arcs = snapshot.arcs;
+      nextNodeNumber = snapshot.nextNodeNumber;
+      selected = snapshot.selected;
+      highlightedPath = snapshot.highlightedPath;
       arcStartNodeId = null;
-      mode = "select";
-      addNodeBtn.classList.remove("active");
-      svg.classList.remove("placing-node");
-      arcButton.classList.remove("active");
-      modeHint.textContent = "Cambio revertido. Puedes seleccionar, mover o seguir editando el dígrafo.";
+      updateUndoButton();
       renderAll();
     }
 
     function updateUndoButton() {
-      undoBtn.disabled = !history.length;
-      undoBtn.textContent = history.length ? `Deshacer (${history.length})` : "Deshacer";
+      undoBtn.disabled = history.length === 0;
     }
 
     function renderAll() {
+      populateSelects();
       renderGraph();
-      updateControls();
-      updateSelectionPanel();
-      updateUndoButton();
     }
 
     function renderGraph() {
-      arcsLayer.innerHTML = "";
       nodesLayer.innerHTML = "";
+      arcsLayer.innerHTML = "";
       emptyState.style.display = nodes.length ? "none" : "grid";
       renderArcs();
       renderNodes();
@@ -880,102 +777,50 @@
         if (!from || !to) return;
         const geom = getArcGeometry(from, to);
         const state = getArcState(arc);
-        const marker = state === "shortest" ? "url(#arrowShortest)" : state === "path" ? "url(#arrowPath)" : "url(#arrow)";
-
-        const group = makeSvg("g", { class: "arc-group", "data-id": arc.id });
-        const hit = makeSvg("line", {
-          class: "arc-hit",
-          x1: geom.x1,
-          y1: geom.y1,
-          x2: geom.x2,
-          y2: geom.y2
-        });
+        const marker = state === "shortest" ? "url(#arrowShortest)" : (state === "path" ? "url(#arrowPath)" : "url(#arrow)");
+        const group = makeSvg("g", { class: "arc-group" });
         const line = makeSvg("line", {
-          class: `arc-line ${state}`,
-          x1: geom.x1,
-          y1: geom.y1,
-          x2: geom.x2,
-          y2: geom.y2,
-          "marker-end": marker
+          x1: geom.x1, y1: geom.y1, x2: geom.x2, y2: geom.y2,
+          class: `arc-line ${state}`, "marker-end": marker
         });
-        const weightGroup = makeSvg("g", { class: "weight-group" });
-        const label = `${arc.weight}`;
-        const width = Math.max(34, label.length * 9 + 18);
-        const bg = makeSvg("rect", {
-          class: "weight-bg",
-          x: geom.mx - width / 2,
-          y: geom.my - 14,
-          width,
-          height: 28,
-          rx: 8
+        const hit = makeSvg("line", {
+          x1: geom.x1, y1: geom.y1, x2: geom.x2, y2: geom.y2, class: "arc-hit"
+        });
+        hit.addEventListener("click", event => {
+          event.stopPropagation();
+          selectElement({ type: "arc", id: arc.id });
+        });
+        const rect = makeSvg("rect", {
+          x: geom.mx - 15, y: geom.my - 9, width: 30, height: 18, rx: 4, class: "weight-bg"
         });
         const text = makeSvg("text", {
-          class: "weight-text",
-          x: geom.mx,
-          y: geom.my + 5,
-          "text-anchor": "middle"
+          x: geom.mx, y: geom.my, class: "weight-text", "text-anchor": "middle", "dominant-baseline": "middle"
         });
-        text.textContent = label;
-        weightGroup.append(bg, text);
-        group.append(hit, line, weightGroup);
-        group.addEventListener("click", event => {
-          event.stopPropagation();
-          selected = { type: "arc", id: arc.id };
-          selectedInfo.textContent = `Arco ${from.label} -> ${to.label}`;
-          mode = "select";
-          arcStartNodeId = null;
-          addNodeBtn.classList.remove("active");
-          svg.classList.remove("placing-node");
-          arcButton.classList.remove("active");
-          updateSelectionPanel();
-          renderGraph();
-        });
+        text.textContent = formatNumber(arc.weight);
+        group.append(line, hit, rect, text);
         arcsLayer.append(group);
       });
     }
 
     function renderNodes() {
       nodes.forEach(node => {
-        const group = makeSvg("g", {
-          class: `node ${getNodeState(node)} ${arcStartNodeId === node.id ? "selected" : ""}`,
-          transform: `translate(${node.x}, ${node.y})`,
-          "data-id": node.id
-        });
+        const state = getNodeState(node);
+        const group = makeSvg("g", { class: `node ${state}`, transform: `translate(${node.x},${node.y})`, dataId: node.id });
         const circle = makeSvg("circle", { r: radius });
-        const text = makeSvg("text", { y: 1 });
+        const text = makeSvg("text");
         text.textContent = node.label;
         group.append(circle, text);
 
         group.addEventListener("pointerdown", event => {
-          if (mode === "arc" || mode === "place-node") return;
-          event.preventDefault();
+          if (mode === "place-node") return;
           event.stopPropagation();
-          const point = getSvgPoint(event);
-          selected = { type: "node", id: node.id };
-          dragging = {
-            id: node.id,
-            startX: point.x,
-            startY: point.y,
-            nodeX: node.x,
-            nodeY: node.y,
-            before: {
-              nodes: structuredClone(nodes),
-              arcs: structuredClone(arcs),
-              nextNodeNumber,
-              selected: selected ? { ...selected } : null,
-              highlightedPath: highlightedPath ? [...highlightedPath] : null
-            },
-            moved: false
-          };
-          highlightedPath = null;
-          updateSelectionPanel();
-          renderGraph();
+          group.setPointerCapture(event.pointerId);
+          dragging = { id: node.id, startX: event.clientX, startY: event.clientY, hasMoved: false };
         });
-
         group.addEventListener("click", event => {
           event.stopPropagation();
-          if (mode === "place-node") return;
-          if (!dragging) handleNodeClick(node.id);
+          if (dragging && dragging.hasMoved) return;
+          handleNodeClick(node.id);
         });
         nodesLayer.append(group);
       });
@@ -983,144 +828,113 @@
 
     function moveDraggedNode(event) {
       if (!dragging) return;
-      event.preventDefault();
       const node = findNode(dragging.id);
       if (!node) return;
-      const point = getSvgPoint(event);
-      const dx = point.x - dragging.startX;
-      const dy = point.y - dragging.startY;
-      if (Math.abs(dx) + Math.abs(dy) > 3) dragging.moved = true;
-      node.x = clamp(dragging.nodeX + dx, radius + 8, svg.clientWidth - radius - 8);
-      node.y = clamp(dragging.nodeY + dy, radius + 8, svg.clientHeight - radius - 8);
-      highlightedPath = null;
-      renderGraph();
-    }
-
-    function finishDraggingNode() {
-      if (!dragging) return;
-      if (dragging.moved) {
-        history.push(dragging.before);
-        if (history.length > 80) history.shift();
+      const dx = event.clientX - dragging.startX;
+      const dy = event.clientY - dragging.startY;
+      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
+        if (!dragging.hasMoved) {
+          pushHistory();
+          dragging.hasMoved = true;
+        }
       }
-      dragging = null;
-      renderAll();
+      if (dragging.hasMoved) {
+        const bounds = canvasWrap.getBoundingClientRect();
+        node.x = clamp(event.clientX - bounds.left, radius + 5, bounds.width - radius - 5);
+        node.y = clamp(event.clientY - bounds.top, radius + 5, bounds.height - radius - 5);
+        renderGraph();
+      }
     }
 
-    function handleNodeClick(nodeId) {
-      const node = findNode(nodeId);
-      if (!node) return;
+    function finishDraggingNode(event) {
+      if (!dragging) return;
+      const group = document.querySelector(`.node[dataId="${dragging.id}"]`);
+      if (group) group.releasePointerCapture(event.pointerId);
+      dragging = null;
+    }
+
+    function handleNodeClick(id) {
       if (mode === "arc") {
         if (!arcStartNodeId) {
-          arcStartNodeId = nodeId;
-          selectedInfo.textContent = `Origen: ${node.label}`;
+          arcStartNodeId = id;
+          modeHint.textContent = `Nodo origen seleccionado: ${findNode(id).label}. Ahora haz clic en el nodo destino para crear el arco dirigido.`;
           renderGraph();
-          return;
+        } else {
+          if (arcStartNodeId === id) {
+            alert("No se admiten lazos (bucles de un nodo a sí mismo). Elige otro destino.");
+            return;
+          }
+          const weight = readWeight("newArcWeight");
+          if (weight !== null) addArc(arcStartNodeId, id, weight);
+          arcStartNodeId = null;
+          modeHint.textContent = "Arco creado con éxito. " + DEFAULT_HINT;
+          mode = "select";
+          arcButton.classList.remove("active");
         }
-        const from = findNode(arcStartNodeId);
-        const to = node;
-        const weight = readWeight("newArcWeight");
-        if (weight === null) return;
-        addArc(from.id, to.id, weight);
-        selected = { type: "arc", id: arcs[arcs.length - 1].id };
-        arcStartNodeId = null;
-        modeHint.textContent = `Arco ${from.label} -> ${to.label} creado con peso ${formatNumber(weight)}. Modo arco activo: elige otro origen y destino, o pulsa “Agregar arco” para desactivarlo.`;
-        renderGraph();
         return;
       }
+      selectElement({ type: "node", id });
+    }
 
-      selected = { type: "node", id: nodeId };
-      selectedInfo.textContent = `Nodo ${node.label}`;
-      updateSelectionPanel();
+    function selectElement(item) {
+      selected = item;
       renderGraph();
+      buildSelectionPanel();
     }
 
-    function updateControls() {
-      const options = nodes.map(node => `<option value="${node.id}">${escapeHtml(node.label)}</option>`).join("");
-      startNodeSelect.innerHTML = nodes.length ? options : "<option value=''>Sin nodos</option>";
-      endNodeSelect.innerHTML = `<option value="">Todos los nodos</option>${options}`;
-      startNodeSelect.disabled = !nodes.length;
-      endNodeSelect.disabled = !nodes.length;
-    }
-
-    function updateBadges() {
-      nodeCount.textContent = `${nodes.length} ${nodes.length === 1 ? "nodo" : "nodos"}`;
-      arcCount.textContent = `${arcs.length} ${arcs.length === 1 ? "arco" : "arcos"}`;
-      if (!selected && !arcStartNodeId) selectedInfo.textContent = "Sin selección";
-    }
-
-    function updateSelectionPanel() {
+    function buildSelectionPanel() {
       if (!selected) {
         selectionPanel.innerHTML = '<p class="small">No hay selección. Puedes arrastrar nodos directamente o hacer clic en cualquier nodo/arco para editarlo aquí.</p>';
         return;
       }
-
       if (selected.type === "node") {
         const node = findNode(selected.id);
-        if (!node) {
-          selected = null;
-          updateSelectionPanel();
-          return;
-        }
         selectionPanel.innerHTML = `
           <div>
-            <label for="selectedNodeName">Nombre del nodo</label>
-            <input id="selectedNodeName" value="${escapeAttribute(node.label)}" maxlength="18">
+            <label for="selectedNodeLabel">Nombre del nodo</label>
+            <input id="selectedNodeLabel" value="${escapeAttribute(node.label)}" maxlength="14">
           </div>
           <div class="two-buttons">
-            <button id="saveSelection" class="success" type="button">Guardar</button>
-            <button id="deleteSelection" class="danger" type="button">Eliminar</button>
+            <button class="success" type="button" onclick="saveSelectedNode()">Guardar</button>
+            <button class="danger" type="button" onclick="deleteNode('${node.id}')">Eliminar</button>
           </div>
         `;
-        document.getElementById("saveSelection").addEventListener("click", saveSelectedNode);
-        document.getElementById("deleteSelection").addEventListener("click", () => deleteNode(node.id));
-        selectedInfo.textContent = `Nodo ${node.label}`;
-        return;
+      } else if (selected.type === "arc") {
+        const arc = arcs.find(item => item.id === selected.id);
+        const nodeOptions = nodes.map(node => `<option value="${node.id}">${escapeHtml(node.label)}</option>`).join("");
+        selectionPanel.innerHTML = `
+          <div>
+            <label for="selectedArcFrom">Nodo origen</label>
+            <select id="selectedArcFrom">${nodeOptions}</select>
+          </div>
+          <div>
+            <label for="selectedArcTo">Nodo destino</label>
+            <select id="selectedArcTo">${nodeOptions}</select>
+          </div>
+          <div>
+            <label for="selectedArcWeight">Peso del arco</label>
+            <input id="selectedArcWeight" type="number" min="0" step="0.01" value="${arc.weight}">
+          </div>
+          <div class="two-buttons">
+            <button class="success" type="button" onclick="saveSelectedArc()">Guardar</button>
+            <button class="danger" type="button" onclick="deleteArc('${arc.id}')">Eliminar</button>
+          </div>
+        `;
+        document.getElementById("selectedArcFrom").value = arc.from;
+        document.getElementById("selectedArcTo").value = arc.to;
       }
-
-      const arc = arcs.find(item => item.id === selected.id);
-      if (!arc) {
-        selected = null;
-        updateSelectionPanel();
-        return;
-      }
-      const from = findNode(arc.from);
-      const to = findNode(arc.to);
-      const options = nodes.map(node => `<option value="${node.id}">${escapeHtml(node.label)}</option>`).join("");
-      selectionPanel.innerHTML = `
-        <div>
-          <label for="selectedArcFrom">Nodo origen</label>
-          <select id="selectedArcFrom">${options}</select>
-        </div>
-        <div>
-          <label for="selectedArcTo">Nodo destino</label>
-          <select id="selectedArcTo">${options}</select>
-        </div>
-        <div>
-          <label for="selectedArcWeight">Peso del arco</label>
-          <input id="selectedArcWeight" type="number" min="0" step="0.01" value="${arc.weight}">
-        </div>
-        <div class="two-buttons">
-          <button id="saveSelection" class="success" type="button">Guardar</button>
-          <button id="deleteSelection" class="danger" type="button">Eliminar</button>
-        </div>
-      `;
-      document.getElementById("selectedArcFrom").value = arc.from;
-      document.getElementById("selectedArcTo").value = arc.to;
-      document.getElementById("saveSelection").addEventListener("click", saveSelectedArc);
-      document.getElementById("deleteSelection").addEventListener("click", () => deleteArc(arc.id));
-      selectedInfo.textContent = `Arco ${from ? from.label : "?"} -> ${to ? to.label : "?"}`;
     }
 
     function saveSelectedNode() {
       if (!selected || selected.type !== "node") return;
       const node = findNode(selected.id);
       if (!node) return;
-      const value = document.getElementById("selectedNodeName").value.trim();
-      if (!value) return alert("El nombre del nodo no puede estar vacío.");
-      if (value === node.label) return;
+      const input = document.getElementById("selectedNodeLabel");
+      const clean = input.value.trim();
+      if (!clean) return alert("El nombre del nodo no puede estar vacío.");
+      if (clean === node.label) return;
       pushHistory();
-      node.label = value;
-      highlightedPath = null;
+      node.label = clean;
       renderAll();
     }
 
@@ -1132,6 +946,12 @@
       if (weight === null) return;
       const from = document.getElementById("selectedArcFrom").value;
       const to = document.getElementById("selectedArcTo").value;
+      if (from === to) return alert("No se permiten bucles propios.");
+      if (from !== arc.from || to !== arc.to) {
+        if (arcs.some(item => item.id !== arc.id && item.from === from && item.to === to)) {
+          return alert("Ya existe un arco con ese mismo origen y destino.");
+        }
+      }
       if (from === arc.from && to === arc.to && weight === arc.weight) return;
       pushHistory();
       arc.from = from;
@@ -1141,156 +961,39 @@
       renderAll();
     }
 
-    function openNodeModal(nodeId) {
-      const node = findNode(nodeId);
-      if (!node) return;
-      openModal("Editar nodo", `
-        <div class="form-grid">
-          <div>
-            <label for="nodeName">Nombre del nodo</label>
-            <input id="nodeName" value="${escapeAttribute(node.label)}" maxlength="18">
-          </div>
-        </div>
-      `, [
-        { text: "Eliminar", className: "danger", action: () => deleteNode(nodeId) },
-        { text: "Cancelar", className: "secondary", action: closeModal },
-        { text: "Guardar", className: "success", action: () => {
-          const value = document.getElementById("nodeName").value.trim();
-          if (!value) return alert("El nombre del nodo no puede estar vacío.");
-          node.label = value;
-          highlightedPath = null;
-          closeModal();
-          renderAll();
-        }}
-      ]);
-      document.getElementById("nodeName").focus();
-    }
-
-    function openCreateArcModal(fromId, toId) {
-      const from = findNode(fromId);
-      const to = findNode(toId);
-      if (!from || !to) return;
-      openModal(`Nuevo arco ${from.label} -> ${to.label}`, `
-        <div class="form-grid">
-          <div>
-            <label for="arcWeight">Peso del arco</label>
-            <input id="arcWeight" type="number" min="0" step="0.01" value="1">
-          </div>
-        </div>
-      `, [
-        { text: "Cancelar", className: "secondary", action: closeModal },
-        { text: "Crear arco", className: "success", action: () => {
-          const weight = readWeight("arcWeight");
-          if (weight === null) return;
-          addArc(fromId, toId, weight);
-          closeModal();
-        }}
-      ]);
-      document.getElementById("arcWeight").focus();
-    }
-
-    function openArcModal(arcId) {
-      const arc = arcs.find(item => item.id === arcId);
-      if (!arc) return;
-      const nodeOptions = nodes.map(node => `<option value="${node.id}">${escapeHtml(node.label)}</option>`).join("");
-      openModal("Editar arco", `
-        <div class="form-grid">
-          <div>
-            <label for="arcFrom">Nodo origen</label>
-            <select id="arcFrom">${nodeOptions}</select>
-          </div>
-          <div>
-            <label for="arcTo">Nodo destino</label>
-            <select id="arcTo">${nodeOptions}</select>
-          </div>
-          <div>
-            <label for="arcWeight">Peso del arco</label>
-            <input id="arcWeight" type="number" min="0" step="0.01" value="${arc.weight}">
-          </div>
-        </div>
-      `, [
-        { text: "Eliminar", className: "danger", action: () => deleteArc(arcId) },
-        { text: "Cancelar", className: "secondary", action: closeModal },
-        { text: "Guardar", className: "success", action: () => {
-          const weight = readWeight("arcWeight");
-          if (weight === null) return;
-          arc.from = document.getElementById("arcFrom").value;
-          arc.to = document.getElementById("arcTo").value;
-          arc.weight = weight;
-          highlightedPath = null;
-          closeModal();
-          renderAll();
-        }}
-      ]);
-      document.getElementById("arcFrom").value = arc.from;
-      document.getElementById("arcTo").value = arc.to;
-      document.getElementById("arcWeight").focus();
-    }
-
-    function openModal(title, body, actions) {
-      modalTitle.textContent = title;
-      modalBody.innerHTML = body;
-      modalActions.innerHTML = "";
-      actions.forEach(action => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = action.text;
-        button.className = action.className || "";
-        button.addEventListener("click", action.action);
-        modalActions.append(button);
-      });
-      modalBackdrop.classList.add("open");
-    }
-
-    function closeModal() {
-      modalBackdrop.classList.remove("open");
-      modalBody.innerHTML = "";
-      modalActions.innerHTML = "";
-      selected = null;
-      updateBadges();
-      renderGraph();
-    }
-
     function deleteNode(nodeId) {
       const node = findNode(nodeId);
-      if (!node || !confirm(`¿Eliminar el nodo ${node.label} y sus arcos conectados?`)) return;
+      if (!node || !confirm(`¿Eliminar el nodo ${node.label} y sus arcos asociados?`)) return;
       pushHistory();
       nodes = nodes.filter(item => item.id !== nodeId);
       arcs = arcs.filter(arc => arc.from !== nodeId && arc.to !== nodeId);
       selected = null;
       highlightedPath = null;
+      buildSelectionPanel();
       renderAll();
     }
 
     function deleteArc(arcId) {
-      const arc = arcs.find(item => item.id === arcId);
-      if (!arc || !confirm("¿Eliminar este arco?")) return;
+      if (!confirm("¿Deseas eliminar este arco dirigido?")) return;
       pushHistory();
       arcs = arcs.filter(item => item.id !== arcId);
       selected = null;
       highlightedPath = null;
+      buildSelectionPanel();
       renderAll();
     }
 
-    function readWeight(inputId) {
-      const value = Number(document.getElementById(inputId).value);
-      if (!Number.isFinite(value) || value < 0) {
-        alert("El peso debe ser un número mayor o igual a cero.");
-        return null;
-      }
-      return value;
-    }
-
     function runShortestPath() {
-      if (!nodes.length) return alert("Agrega al menos un nodo.");
-      if (!arcs.length) return alert("Agrega al menos un arco con peso.");
       const startId = startNodeSelect.value;
       const endId = endNodeSelect.value;
       if (!startId) return alert("Selecciona un nodo inicial.");
-
+      
       let distances;
       let getPathFn;
       let matrixHtml = "";
+
+      // MODIFICACIÓN: Captura estricta del tiempo inicial antes del cálculo
+      const t0 = performance.now();
 
       if (selectedMethod === "floyd-warshall") {
         const fw = calculateFloydWarshall();
@@ -1303,6 +1006,11 @@
         getPathFn = (s, t) => reconstructPath(s, t, dijkstra.previous);
       }
 
+      // MODIFICACIÓN: Captura del tiempo final e inyección en el DOM
+      const t1 = performance.now();
+      const elapsed = t1 - t0;
+      executionTimer.textContent = `Tiempo: ${elapsed.toFixed(2)} ms`;
+
       const targets = endId ? [endId] : nodes.filter(node => node.id !== startId).map(node => node.id);
       const groups = targets.map(targetId => buildResultGroup(startId, targetId, distances, getPathFn));
       const reachableGroups = groups.filter(Boolean);
@@ -1310,34 +1018,35 @@
       if (!reachableGroups.length) {
         highlightedPath = null;
         renderGraph();
-        resultsBody.innerHTML = matrixHtml + "<p>No existen caminos dirigidos desde el nodo inicial hacia los destinos seleccionados.</p>";
+        resultsBody.innerHTML = matrixHtml + `<p>No existen caminos dirigidos desde el nodo inicial hacia los destinos seleccionados.</p>`;
         return;
       }
 
-      highlightedPath = reachableGroups[0].shortestPath;
+      const htmlBlocks = reachableGroups.map(g => g.html).join("");
+      resultsBody.innerHTML = matrixHtml + htmlBlocks;
+
+      const shortestOfAll = reachableGroups.reduce((best, current) => {
+        if (!best || current.shortestPath.weight < best.weight) return current.shortestPath;
+        return best;
+      }, null);
+
+      highlightedPath = shortestOfAll ? shortestOfAll.path : null;
       renderGraph();
-      resultsBody.innerHTML = matrixHtml + reachableGroups.map(group => group.html).join("");
-      document.querySelectorAll(".path-item").forEach(item => {
-        item.addEventListener("click", () => {
-          const pathIds = item.dataset.path.split(",");
-          highlightedPath = pathIds;
-          renderGraph();
-        });
-      });
+      attachResultListeners();
     }
 
     function calculateDijkstra(startId) {
       const distances = new Map();
       const previous = new Map();
-      const unvisited = new Set(nodes.map(node => node.id));
-
+      const unvisited = new Set();
       nodes.forEach(node => {
         distances.set(node.id, Infinity);
         previous.set(node.id, null);
+        unvisited.add(node.id);
       });
       distances.set(startId, 0);
 
-      while (unvisited.size) {
+      while (unvisited.size > 0) {
         let current = null;
         let bestDistance = Infinity;
         unvisited.forEach(nodeId => {
@@ -1358,7 +1067,6 @@
           }
         });
       }
-
       return { distances, previous };
     }
 
@@ -1366,32 +1074,30 @@
       const ids = nodes.map(node => node.id);
       const dist = new Map();
       const next = new Map();
-
       ids.forEach(i => {
         dist.set(i, new Map());
         next.set(i, new Map());
         ids.forEach(j => {
-          dist.get(i).set(j, i === j ? 0 : Infinity);
+          if (i === j) {
+            dist.get(i).set(j, 0);
+          } else {
+            dist.get(i).set(j, Infinity);
+          }
           next.get(i).set(j, null);
         });
       });
-
-      // Si hay arcos paralelos entre el mismo par de nodos, se usa el de menor peso.
       arcs.forEach(arc => {
-        const current = dist.get(arc.from).get(arc.to);
-        if (arc.weight < current) {
+        if (arc.weight < dist.get(arc.from).get(arc.to)) {
           dist.get(arc.from).set(arc.to, arc.weight);
           next.get(arc.from).set(arc.to, arc.to);
         }
       });
-
       ids.forEach(k => {
         ids.forEach(i => {
-          const distIK = dist.get(i).get(k);
-          if (distIK === Infinity) return;
           ids.forEach(j => {
+            const distIK = dist.get(i).get(k);
             const distKJ = dist.get(k).get(j);
-            if (distKJ === Infinity) return;
+            if (distIK === Infinity || distKJ === Infinity) return;
             const throughK = distIK + distKJ;
             if (throughK < dist.get(i).get(j)) {
               dist.get(i).set(j, throughK);
@@ -1400,8 +1106,18 @@
           });
         });
       });
-
       return { dist, next };
+    }
+
+    function reconstructPath(startId, targetId, previous) {
+      const path = [];
+      let current = targetId;
+      while (current !== null) {
+        path.unshift(current);
+        if (current === startId) break;
+        current = previous.get(current);
+      }
+      return path[0] === startId ? path : [];
     }
 
     function reconstructPathFloydWarshall(startId, targetId, next) {
@@ -1430,14 +1146,12 @@
         const isOriginRow = rowNode.id === startId;
         const rowHeaderClass = isOriginRow ? "row-origin" : "";
         const cells = nodes.map(colNode => {
-          const value = fw.dist.get(rowNode.id).get(colNode.id);
-          const isDiag = rowNode.id === colNode.id;
-          const isInf = value === Infinity;
-          const display = isInf ? "&infin;" : formatNumber(value);
           const classes = [];
-          if (isDiag) classes.push("diag");
-          if (isInf) classes.push("inf");
+          if (rowNode.id === colNode.id) classes.push("diag");
           if (isOriginRow) classes.push("row-highlight");
+          const val = fw.dist.get(rowNode.id).get(colNode.id);
+          const display = val === Infinity ? "∞" : formatNumber(val);
+          if (val === Infinity) classes.push("inf");
           if (isOriginRow && hasEnd && colNode.id === endId) classes.push("cell-highlight");
           return `<td class="${classes.join(" ")}">${display}</td>`;
         }).join("");
@@ -1466,20 +1180,18 @@
     function buildResultGroup(startId, targetId, distances, getPathFn) {
       const start = findNode(startId);
       const target = findNode(targetId);
-      if (!start || !target) return null;
-      const allPaths = findAllPaths(startId, targetId);
-      if (!allPaths.length) return null;
+      const weight = distances.get(targetId);
+      if (weight === Infinity || weight === undefined) return null;
 
-      const shortestPath = getPathFn(startId, targetId);
-      const shortestWeight = distances.get(targetId);
-      const methodLabel = selectedMethod === "floyd-warshall" ? "Floyd-Warshall" : "Dijkstra";
-      const sortedPaths = allPaths
-        .map(path => ({ path, weight: calculatePathWeight(path) }))
-        .sort((a, b) => a.weight - b.weight || a.path.length - b.path.length);
+      const mainPath = getPathFn(startId, targetId);
+      if (!mainPath.length) return null;
 
-      const list = sortedPaths.map((item, index) => {
-        const isShortest = samePath(item.path, shortestPath);
-        const label = item.path.map(id => findNode(id).label).join(" -> ");
+      const items = [{ path: mainPath, weight }];
+      const shortestPath = items[0];
+
+      const blocksHtml = items.map((item, index) => {
+        const isShortest = item === shortestPath;
+        const label = item.path.map(id => findNode(id).label).join(" → ");
         const details = describePath(item.path);
         const arcCountInPath = item.path.length - 1;
         const lengthLabel = `${arcCountInPath} ${arcCountInPath === 1 ? "arco" : "arcos"}`;
@@ -1500,45 +1212,11 @@
         html: `
           <div class="result-group">
             <h2>${escapeHtml(start.label)} hacia ${escapeHtml(target.label)}</h2>
-            <p>Se encontraron ${allPaths.length} camino(s) dirigido(s). Distancia mínima (${methodLabel}): <strong>${formatNumber(shortestWeight)}</strong>.</p>
-            ${list}
+            <p>Se encontraron caminos válidos evaluando el grafo dirigido con los arcos y pesos actuales:</p>
+            ${blocksHtml}
           </div>
         `
       };
-    }
-
-    function findAllPaths(startId, targetId) {
-      const paths = [];
-      const visited = new Set();
-      const currentPath = [];
-
-      function dfs(nodeId) {
-        visited.add(nodeId);
-        currentPath.push(nodeId);
-        if (nodeId === targetId) {
-          paths.push([...currentPath]);
-        } else {
-          arcs.filter(arc => arc.from === nodeId).forEach(arc => {
-            if (!visited.has(arc.to)) dfs(arc.to);
-          });
-        }
-        currentPath.pop();
-        visited.delete(nodeId);
-      }
-
-      dfs(startId);
-      return paths;
-    }
-
-    function reconstructPath(startId, targetId, previous) {
-      const path = [];
-      let current = targetId;
-      while (current) {
-        path.unshift(current);
-        if (current === startId) break;
-        current = previous.get(current);
-      }
-      return path[0] === startId ? path : [];
     }
 
     function calculatePathWeight(path) {
@@ -1557,55 +1235,128 @@
         const from = findNode(path[index]);
         const to = findNode(path[index + 1]);
         const arc = arcs.find(item => item.from === from.id && item.to === to.id);
-        const previous = accumulated;
+        const previousVal = accumulated;
         accumulated += arc.weight;
-        pieces.push(
-          `${escapeHtml(from.label)} -> ${escapeHtml(to.label)} pesa ${formatNumber(arc.weight)} ` +
-          `(<strong>${formatNumber(previous)} + ${formatNumber(arc.weight)} = ${formatNumber(accumulated)}</strong>)`
-        );
+        pieces.push(`${escapeHtml(from.label)} -> ${escapeHtml(to.label)} pesa ${formatNumber(arc.weight)} (<strong>${formatNumber(previousVal)} + ${formatNumber(arc.weight)} = ${formatNumber(accumulated)}</strong>)`);
       }
       return pieces.join(" | ");
+    }
+
+    function attachResultListeners() {
+      document.querySelectorAll(".path-item").forEach(element => {
+        element.addEventListener("mouseenter", () => {
+          const stringPath = element.getAttribute("data-path");
+          highlightedPath = stringPath ? stringPath.split(",") : null;
+          renderGraph();
+        });
+        element.addEventListener("mouseleave", () => {
+          runShortestPathSilent();
+        });
+      });
+    }
+
+    function runShortestPathSilent() {
+      const startId = startNodeSelect.value;
+      const endId = endNodeSelect.value;
+      if (!startId) return;
+      let distances, getPathFn;
+      if (selectedMethod === "floyd-warshall") {
+        const fw = calculateFloydWarshall();
+        distances = fw.dist.get(startId);
+        getPathFn = (s, t) => reconstructPathFloydWarshall(s, t, fw.next);
+      } else {
+        const dijkstra = calculateDijkstra(startId);
+        distances = dijkstra.distances;
+        getPathFn = (s, t) => reconstructPath(s, t, dijkstra.previous);
+      }
+      const targets = endId ? [endId] : nodes.filter(node => node.id !== startId).map(node => node.id);
+      const paths = targets.map(targetId => {
+        const w = distances.get(targetId);
+        if (w === Infinity || w === undefined) return null;
+        const p = getPathFn(startId, targetId);
+        return p.length ? { path: p, weight: w } : null;
+      }).filter(Boolean);
+      const shortest = paths.reduce((best, curr) => (!best || curr.weight < best.weight ? curr : best), null);
+      highlightedPath = shortest ? shortest.path : null;
+      renderGraph();
+    }
+
+    function populateSelects() {
+      const previousStart = startNodeSelect.value;
+      const previousEnd = endNodeSelect.value;
+      startNodeSelect.innerHTML = "";
+      endNodeSelect.innerHTML = '<option value="">Ninguno (Calcular todos)</option>';
+      nodes.forEach(node => {
+        const optionStart = document.createElement("option");
+        optionStart.value = node.id;
+        optionStart.textContent = node.label;
+        startNodeSelect.append(optionStart);
+        const optionEnd = document.createElement("option");
+        optionEnd.value = node.id;
+        optionEnd.textContent = node.label;
+        endNodeSelect.append(optionEnd);
+      });
+      if (nodes.some(n => n.id === previousStart)) startNodeSelect.value = previousStart;
+      if (nodes.some(n => n.id === previousEnd)) endNodeSelect.value = previousEnd;
+    }
+
+    function updateBadges() {
+      nodeCount.textContent = `${nodes.length} ${nodes.length === 1 ? "nodo" : "nodos"}`;
+      arcCount.textContent = `${arcs.length} ${arcs.length === 1 ? "arco" : "arcos"}`;
+      if (selected) {
+        if (selected.type === "node") {
+          const n = findNode(selected.id);
+          selectedInfo.textContent = n ? `Nodo: ${n.label}` : "Sin selección";
+        } else {
+          const a = arcs.find(item => item.id === selected.id);
+          if (a) {
+            const f = findNode(a.from);
+            const t = findNode(a.to);
+            selectedInfo.textContent = f && t ? `Arco: ${f.label}→${t.label}` : "Sin selección";
+          } else {
+            selectedInfo.textContent = "Sin selección";
+          }
+        }
+      } else {
+        selectedInfo.textContent = "Sin selección";
+      }
     }
 
     function getArcGeometry(from, to) {
       const dx = to.x - from.x;
       const dy = to.y - from.y;
-      const length = Math.hypot(dx, dy) || 1;
-      const ux = dx / length;
-      const uy = dy / length;
+      const dist = Math.hypot(dx, dy) || 1;
+      const ux = dx / dist;
+      const uy = dy / dist;
       const normalX = -uy;
       const normalY = ux;
-      const sameDirectionCount = arcs.filter(arc => arc.from === from.id && arc.to === to.id).length;
-      const oppositeCount = arcs.filter(arc => arc.from === to.id && arc.to === from.id).length;
-      const offset = sameDirectionCount > 1 || oppositeCount ? 14 : 0;
+      
+      let isBiDirectional = arcs.some(a => a.from === to.id && a.to === from.id);
+      let offset = 0;
+      if (isBiDirectional) {
+        offset = arcs.findIndex(a => a.from === from.id && a.to === to.id) > arcs.findIndex(a => a.from === to.id && a.to === from.id) ? 10 : -10;
+      }
+
       const x1 = from.x + ux * radius + normalX * offset;
       const y1 = from.y + uy * radius + normalY * offset;
       const x2 = to.x - ux * (radius + 7) + normalX * offset;
       const y2 = to.y - uy * (radius + 7) + normalY * offset;
-      return {
-        x1,
-        y1,
-        x2,
-        y2,
-        mx: (x1 + x2) / 2 + normalX * 12,
-        my: (y1 + y2) / 2 + normalY * 12
-      };
+      return { x1, y1, x2, y2, mx: (x1 + x2) / 2 + normalX * 12, my: (y1 + y2) / 2 + normalY * 12 };
     }
 
     function getArcState(arc) {
       if (selected && selected.type === "arc" && selected.id === arc.id) return "selected";
       if (!highlightedPath) return "";
       for (let index = 0; index < highlightedPath.length - 1; index++) {
-        if (arc.from === highlightedPath[index] && arc.to === highlightedPath[index + 1]) {
-          return "shortest";
-        }
+        if (highlightedPath[index] === arc.from && highlightedPath[index + 1] === arc.to) return "shortest";
       }
       return "";
     }
 
     function getNodeState(node) {
       if (selected && selected.type === "node" && selected.id === node.id) return "selected";
-      if (highlightedPath && highlightedPath.includes(node.id)) return "shortest";
+      if (!highlightedPath) return "";
+      if (highlightedPath.includes(node.id)) return "shortest";
       return "";
     }
 
@@ -1635,28 +1386,33 @@
       return Math.min(Math.max(value, min), max);
     }
 
-    function samePath(first, second) {
-      return first.length === second.length && first.every((item, index) => item === second[index]);
+    function getSvgPoint(event) {
+      const rect = svg.getBoundingClientRect();
+      return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    }
+
+    function readWeight(inputId) {
+      const val = parseFloat(document.getElementById(inputId).value);
+      if (isNaN(val) || val < 0) {
+        alert("Ingresa un peso numérico válido (mayor o igual a 0).");
+        return null;
+      }
+      return val;
     }
 
     function formatNumber(value) {
-      return Number.isInteger(value) ? String(value) : value.toFixed(2).replace(/\.?0+$/, "");
+      return Number.isInteger(value) ? String(value) : value.toFixed(2);
     }
 
-    function escapeHtml(value) {
-      return String(value)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
     }
 
-    function escapeAttribute(value) {
-      return escapeHtml(value).replaceAll("`", "&#096;");
+    function escapeAttribute(str) {
+      return str.replace(/"/g, "&quot;");
     }
-
-    renderAll();
+    
+    populateSelects();
   </script>
 </body>
 </html>
